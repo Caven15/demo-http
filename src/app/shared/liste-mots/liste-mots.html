@@ -1,0 +1,23 @@
+<div class="word-list-container">
+  <h2>Liste des Mots (Observable)</h2>
+
+  @if (words | async; as words) {
+
+  <ul class="list-group">
+    @for (word of words; track $index) {
+    <li class="list-item">
+      {{ word }}
+    </li>
+    }
+  </ul>
+
+  <div class="actions">
+    <button (click)="refresh()" class="btn-refresh">
+      Générer une nouvelle liste
+    </button>
+  </div>
+
+  } @else {
+  <p class="loading-state">Chargement des données en cours...</p>
+  }
+</div>
